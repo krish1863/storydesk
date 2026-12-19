@@ -1,0 +1,30 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>StoryDesk · Writing studio</title>
+<link rel=stylesheet href=style.css>
+<aside>
+<h1><svg width="29" height="32" viewBox="0 0 30 32" fill="none" stroke="#efb780" stroke-width="1.6"><path d="M2 30L22 8M9 23Q2 8 28 2L25 13L18 16H24Q20 24 9 23Z"/></svg> StoryDesk</h1>
+<button id=newProject>＋　New novel</button>
+<h4>WORKSPACE</h4>
+<nav><button data-tab="Scene">✎　 Scene editor</button><button data-tab="Manuscript">▤　 Manuscript</button><button data-tab="Memory">◇　 Memory</button><button data-tab="Style">☷　 Writing style</button></nav>
+<h4>MY NOVELS</h4><div id=projects></div>
+<div class=bottom><button id=importer>↑　Import project</button><input hidden type=file id=file accept=".json"><button id=connect>◉　Connect model</button></div>
+</aside>
+<main><header><button id=menu>☰</button><input aria-label="Novel title" id=title><small id=status></small><button id=exporter>Export ↓</button></header>
+<div class=body><article>
+<div id=Scene>
+<div class=banner><span id=number></span><h2>Scene editor</h2></div>
+<div class=row><strong>Scene direction</strong><button id=undo>↶ Previous draft</button></div>
+<textarea id=brief rows=4 placeholder="What happens next? Describe the characters, setting and where this scene should end…"></textarea>
+<section><button class=primary id=generate>✧　Generate scene</button><button id=continue>Continue</button><button id=rewrite>Rewrite draft</button><button hidden id=stop>Stop</button></section>
+<div class=row><strong>Draft</strong><small id=count></small></div>
+<textarea id=draft class=prose placeholder="Your scene will appear here. You can also start writing directly."></textarea>
+<section><button class=primary id=accept>Accept into manuscript →</button></section></div>
+<div id=Manuscript hidden><h2>Manuscript</h2><div class=row><small id=total></small><button id=txt>Download TXT ↓</button></div><textarea class=prose id=book placeholder="Accepted scenes appear here."></textarea></div>
+<div id=Memory hidden><h2>Story memory</h2><label>Cast · always included<textarea id=cast rows=7 placeholder="Names, voices, motives, relationships…"></textarea></label><label>Lore · one entry per line<textarea id=lore rows=7 placeholder="Harbor, ferry | The last boat leaves at midnight.&#10;* | The year is 1932."></textarea></label><p>Separate keywords with commas and add a | before each fact. Use * for permanent lore.</p><label>Continuity<textarea id=recap rows=8 placeholder="Important events, open questions, who knows what…"></textarea></label><button id=summarize>Update summary</button><label><input type=checkbox id=auto> Summarize after accepting a scene</label></div>
+<div id=Style hidden><h2>Writing style</h2><label>Author instructions<textarea id=voice rows=9></textarea></label><p>Higher temperature increases variation. Max tokens is a ceiling for each draft. Long prompts leave less room for output.</p><button id=reset>Restore style defaults</button></div>
+</article>
+<div class=rail><h4>GENERATION</h4><button id=model>○　Connect model →</button>
+<label>Temperature <output id=heat></output><input id=temp type=range min=.3 max=1.5 step=.05></label>
+<label>Max tokens <output id=limit></output><input id=cap type=range min=256 max=16384 step=256></label>
+<hr><h4>STORY MEMORY</h4><p id=stats></p><button id=edit>Manage memory →</button><hr><h4>PROJECT STORAGE</h4><p id=storage>Autosaved in this browser. Export a backup before clearing site data.</p><button id=sync>Save to Drive</button><button id=openDrive>Open from Drive</button><p id=notice role=status></p></div></div></main>
+<dialog id=modal><button id=close aria-label=Close>×</button><h2 id=heading></h2><div id=options></div></dialog>
+<script src=app.js></script></html>
